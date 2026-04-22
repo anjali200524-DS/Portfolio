@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anjali Pandey | BCA (DS & AI)</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050810;
+    --bg2: #0b0f1e;
+    --bg3: #0f1526;
+    --card: #111827;
+    --border: #1e2a42;
+    --text: #e2e8f4;
+    --muted: #64748b;
+    --sub: #94a3b8;
+    --teal: #2dd4bf;
+    --violet: #818cf8;
+    --pink: #f472b6;
+    --amber: #fbbf24;
+    --teal-dim: rgba(45,212,191,0.08);
+    --violet-dim: rgba(129,140,248,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* ─── STARS BG ─── */
+  .stars {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 75%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 88% 35%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 20% 85%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 45%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 90%, rgba(255,255,255,0.4) 0%, transparent 100%);
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(5,8,16,0.8);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  nav.scrolled { border-bottom-color: var(--border); }
+  .logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px; font-weight: 500;
+    color: var(--teal); text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+  .logo span { color: var(--violet); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 60px 80px;
+    position: relative; z-index: 1;
+    gap: 60px;
+  }
+  .hero-glow {
+    position: absolute;
+    top: 20%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px; height: 400px;
+    background: radial-gradient(ellipse, rgba(45,212,191,0.07) 0%, rgba(129,140,248,0.05) 40%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { flex: 1; max-width: 680px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid rgba(45,212,191,0.3);
+    border-radius: 100px;
+    background: rgba(45,212,191,0.05);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--teal);
+    letter-spacing: 0.08em;
+    margin-bottom: 28px;
+    animation: fadeDown 0.8s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: 8px; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    animation: fadeDown 0.8s ease 0.1s both;
+  }
+  .name-highlight {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--violet) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+  }
+  .hero-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px; color: var(--violet);
+    margin-bottom: 20px;
+    animation: fadeDown 0.8s ease 0.2s both;
+  }
+  .hero-role span { color: var(--muted); }
+  .hero-desc {
+    font-size: 17px; color: var(--sub);
+    line-height: 1.8; max-width: 540px;
+    margin-bottom: 40px;
+    animation: fadeDown 0.8s ease 0.3s both;
+  }
+  .hero-actions {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    animation: fadeDown 0.8s ease 0.4s both;
+  }
+  .btn-glow {
+    padding: 13px 30px;
+    background: linear-gradient(135deg, var(--teal), #0d9488);
+    color: #020a0a;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px; font-weight: 600;
+    letter-spacing: 0.04em;
+    border: none; text-decoration: none;
+    border-radius: 8px;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 20px rgba(45,212,191,0.25);
+  }
+  .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(45,212,191,0.4); }
+  .btn-ghost {
+    padding: 12px 28px;
+    border: 1px solid var(--border);
+    color: var(--sub);
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px; font-weight: 500;
+    text-decoration: none;
+    border-radius: 8px;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--violet); color: var(--violet); transform: translateY(-2px); }
+
+  /* Avatar Card */
+  .hero-card {
+    flex-shrink: 0;
+    width: 280px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+    animation: fadeLeft 0.8s ease 0.3s both;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--violet), var(--pink));
+  }
+  .avatar {
+    width: 88px; height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal-dim), var(--violet-dim));
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 32px; font-weight: 600;
+    background: linear-gradient(135deg, rgba(45,212,191,0.15), rgba(129,140,248,0.15));
+    color: var(--teal);
+  }
+  .card-name {
+    font-size: 18px; font-weight: 600; color: var(--text);
+    margin-bottom: 4px;
+  }
+  .card-college {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--muted);
+    margin-bottom: 20px; line-height: 1.5;
+  }
+  .card-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .stat {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 8px;
+  }
+  .stat-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px; font-weight: 500;
+    color: var(--teal);
+    display: block;
+  }
+  .stat-label { font-size: 10px; color: var(--muted); }
+
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeLeft { from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:translateX(0)} }
+  @keyframes fadeUp   { from{opacity:0;transform:translateY(20px)}  to{opacity:1;transform:translateY(0)} }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 90px 60px; position: relative; z-index: 1; }
+  .sec-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 10px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sec-label::before { content: '//'; color: var(--muted); }
+  .sec-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 600; line-height: 1.1;
+    margin-bottom: 50px;
+    letter-spacing: -0.02em;
+  }
+  .sec-title span { color: var(--violet); }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--bg2); }
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: start; }
+  .about-text p { color: var(--sub); font-size: 16px; line-height: 1.9; margin-bottom: 16px; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    position: relative; overflow: hidden;
+  }
+  .edu-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--violet), var(--teal));
+  }
+  .edu-icon {
+    width: 44px; height: 44px;
+    background: var(--violet-dim);
+    border: 1px solid rgba(129,140,248,0.2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 14px;
+  }
+  .edu-degree {
+    font-size: 17px; font-weight: 600; color: var(--text);
+    margin-bottom: 4px; line-height: 1.3;
+  }
+  .edu-college {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .edu-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .edu-year {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 4px 12px;
+    background: rgba(45,212,191,0.08);
+    border: 1px solid rgba(45,212,191,0.2);
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--teal);
+  }
+
+  /* ─── SKILLS ─── */
+  #skills { background: var(--bg); }
+  .skills-categories { display: flex; flex-direction: column; gap: 36px; }
+  .skill-group-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--muted);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .skill-group-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .skills-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .skill-pill {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px; font-weight: 500;
+    color: var(--sub);
+    transition: all 0.25s;
+    cursor: default;
+  }
+  .skill-pill:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+  .skill-pill[data-type="web"]:hover   { border-color: var(--teal);   color: var(--teal);   background: var(--teal-dim); }
+  .skill-pill[data-type="lang"]:hover  { border-color: var(--violet); color: var(--violet); background: var(--violet-dim); }
+  .skill-pill[data-type="data"]:hover  { border-color: var(--amber);  color: var(--amber);  background: rgba(251,191,36,0.08); }
+  .skill-pill[data-type="ai"]:hover    { border-color: var(--pink);   color: var(--pink);   background: rgba(244,114,182,0.08); }
+  .skill-icon { font-size: 16px; }
+  .skill-bar-wrap { flex: 1; height: 3px; background: var(--border); border-radius: 99px; overflow: hidden; margin-left: 6px; max-width: 60px; }
+  .skill-bar { height: 100%; border-radius: 99px; transition: width 1s ease; }
+  [data-type="web"]  .skill-bar { background: var(--teal); }
+  [data-type="lang"] .skill-bar { background: var(--violet); }
+  [data-type="data"] .skill-bar { background: var(--amber); }
+  [data-type="ai"]   .skill-bar { background: var(--pink); }
+
+  /* ─── ACTIVITIES ─── */
+  #activities { background: var(--bg2); }
+  .activities-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .act-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex; gap: 18px; align-items: flex-start;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .act-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .act-card:nth-child(1)::after { background: var(--teal); }
+  .act-card:nth-child(2)::after { background: var(--pink); }
+  .act-card:nth-child(3)::after { background: var(--violet); }
+  .act-card:nth-child(4)::after { background: var(--amber); }
+  .act-card:nth-child(5)::after { background: var(--teal); }
+  .act-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+  .act-card:hover::after { opacity: 1; }
+  .act-card:nth-child(1):hover { border-color: rgba(45,212,191,0.3); }
+  .act-card:nth-child(2):hover { border-color: rgba(244,114,182,0.3); }
+  .act-card:nth-child(3):hover { border-color: rgba(129,140,248,0.3); }
+  .act-card:nth-child(4):hover { border-color: rgba(251,191,36,0.3); }
+  .act-card:nth-child(5):hover { border-color: rgba(45,212,191,0.3); }
+  .act-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .act-icon.teal   { background: rgba(45,212,191,0.1);  border: 1px solid rgba(45,212,191,0.2); }
+  .act-icon.pink   { background: rgba(244,114,182,0.1); border: 1px solid rgba(244,114,182,0.2); }
+  .act-icon.violet { background: rgba(129,140,248,0.1); border: 1px solid rgba(129,140,248,0.2); }
+  .act-icon.amber  { background: rgba(251,191,36,0.1);  border: 1px solid rgba(251,191,36,0.2); }
+  .act-title {
+    font-size: 16px; font-weight: 600; color: var(--text);
+    margin-bottom: 6px;
+  }
+  .act-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .act-tag {
+    display: inline-block; margin-top: 10px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.06em;
+  }
+  .act-tag.teal   { background: rgba(45,212,191,0.08);  color: var(--teal);   border: 1px solid rgba(45,212,191,0.2); }
+  .act-tag.pink   { background: rgba(244,114,182,0.08); color: var(--pink);   border: 1px solid rgba(244,114,182,0.2); }
+  .act-tag.violet { background: rgba(129,140,248,0.08); color: var(--violet); border: 1px solid rgba(129,140,248,0.2); }
+  .act-tag.amber  { background: rgba(251,191,36,0.08);  color: var(--amber);  border: 1px solid rgba(251,191,36,0.2); }
+
+  /* Span full width last odd card */
+  .act-card:nth-child(5) { grid-column: span 2; max-width: 50%; }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--bg);
+    text-align: center;
+  }
+  .contact-inner { max-width: 580px; margin: 0 auto; }
+  .contact-inner .sec-label { justify-content: center; }
+  .contact-inner .sec-label::before { display: none; }
+  .contact-tagline { font-size: 17px; color: var(--sub); line-height: 1.8; margin-bottom: 48px; }
+  .contact-cards { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+  .contact-card {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    padding: 22px 28px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--sub);
+    font-size: 14px; font-weight: 500;
+    transition: all 0.25s;
+    min-width: 130px;
+  }
+  .contact-card:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-4px); box-shadow: 0 10px 30px rgba(45,212,191,0.1); }
+  .contact-card-icon { font-size: 22px; }
+  .footer-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 24px; letter-spacing: 0.08em;
+  }
+  .footer-line span { color: var(--teal); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { gap: 20px; }
+    .hero { flex-direction: column; padding: 110px 24px 60px; }
+    .hero-card { width: 100%; max-width: 340px; }
+    section { padding: 70px 24px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .activities-grid { grid-template-columns: 1fr; }
+    .act-card:nth-child(5) { grid-column: span 1; max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    h1 { font-size: 2.8rem; }
+    .hero-actions { flex-direction: column; }
+    .btn-glow, .btn-ghost { text-align: center; justify-content: center; }
+    .card-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">anjali<span>.dev</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#activities">Activities</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Available for Opportunities</div>
+    <h1>
+      Anjali
+      <span class="name-highlight">Pandey</span>
+    </h1>
+    <div class="hero-role">
+      BCA (DS &amp; AI) Student <span>@ BBDU, Lucknow</span>
+    </div>
+    <p class="hero-desc">
+      Passionate about Data Science, Artificial Intelligence, and building things with code.
+      I love turning data into insights and ideas into reality — one project at a time.
+    </p>
+    <div class="hero-actions">
+      <a href="#skills" class="btn-glow">⚡ Explore My Skills</a>
+      <a href="#contact" class="btn-ghost">✉ Get In Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="avatar">AP</div>
+    <div class="card-name">Anjali Pandey</div>
+    <div class="card-college">BCA (DS & AI)<br>Babu Banarasi Das University</div>
+    <div class="card-stats">
+      <div class="stat">
+        <span class="stat-val">10+</span>
+        <span class="stat-label">Skills</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val">4+</span>
+        <span class="stat-label">Activities</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val">NSS</span>
+        <span class="stat-label">Volunteer</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val">🎓</span>
+        <span class="stat-label">Pursuing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-label">About Me</div>
+  <h2 class="sec-title">Who I <span>am</span></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        Hi! I'm <strong>Anjali Pandey</strong>, a dedicated BCA student specialising in
+        <strong>Data Science & Artificial Intelligence</strong> at Babu Banarasi Das University, Lucknow.
+      </p>
+      <p>
+        I have a strong foundation in both <strong>web technologies</strong> (HTML, CSS) and
+        <strong>programming languages</strong> (C, Java, Python), along with hands-on experience in
+        key Data Science libraries like <strong>NumPy, Pandas, Matplotlib, PyTorch</strong>.
+      </p>
+      <p>
+        Beyond academics, I am an active <strong>NSS Volunteer</strong> who believes in giving back to
+        the community. Participating in blood donation camps, NSS camps, and group discussions has shaped
+        me into a well-rounded individual with strong communication and leadership skills.
+      </p>
+      <p>
+        I'm driven by curiosity and always excited to learn new things — whether it's a new Python library,
+        a machine learning concept, or a community initiative.
+      </p>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-degree">Bachelor of Computer Applications<br>(Data Science & Artificial Intelligence)</div>
+      <div class="edu-college">Babu Banarasi Das University · BBDU</div>
+      <div class="edu-desc">
+        Lucknow, Uttar Pradesh, India<br><br>
+        Studying core CS fundamentals, Python programming, data analysis, machine learning, and AI concepts as part of the specialized DS &amp; AI curriculum.
+      </div>
+      <span class="edu-year">📅 Currently Pursuing</span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-label">Technical Skills</div>
+  <h2 class="sec-title">What I <span>know</span></h2>
+  <div class="skills-categories">
+
+    <div>
+      <div class="skill-group-title">Web Technologies</div>
+      <div class="skills-row">
+        <div class="skill-pill" data-type="web">
+          <span class="skill-icon">🌐</span> HTML
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="90"></div></div>
+        </div>
+        <div class="skill-pill" data-type="web">
+          <span class="skill-icon">🎨</span> CSS
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="85"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="skill-group-title">Programming Languages</div>
+      <div class="skills-row">
+        <div class="skill-pill" data-type="lang">
+          <span class="skill-icon">⚙️</span> C
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="80"></div></div>
+        </div>
+        <div class="skill-pill" data-type="lang">
+          <span class="skill-icon">☕</span> Java
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="75"></div></div>
+        </div>
+        <div class="skill-pill" data-type="lang">
+          <span class="skill-icon">🐍</span> Python
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="85"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="skill-group-title">Data Analytics & Visualization</div>
+      <div class="skills-row">
+        <div class="skill-pill" data-type="data">
+          <span class="skill-icon">🔢</span> NumPy
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="78"></div></div>
+        </div>
+        <div class="skill-pill" data-type="data">
+          <span class="skill-icon">🐼</span> Pandas
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="80"></div></div>
+        </div>
+        <div class="skill-pill" data-type="data">
+          <span class="skill-icon">📊</span> Matplotlib
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="75"></div></div>
+        </div>
+        <div class="skill-pill" data-type="data">
+          <span class="skill-icon">📈</span> Data Analytics
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="72"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="skill-group-title">AI / Deep Learning</div>
+      <div class="skills-row">
+        <div class="skill-pill" data-type="ai">
+          <span class="skill-icon">🔥</span> PyTorch
+          <div class="skill-bar-wrap"><div class="skill-bar" data-w="65"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section id="activities">
+  <div class="sec-label">Extra-Curricular</div>
+  <h2 class="sec-title">Beyond the <span>classroom</span></h2>
+  <div class="activities-grid">
+
+    <div class="act-card">
+      <div class="act-icon teal">🤝</div>
+      <div>
+        <div class="act-title">NSS Volunteer</div>
+        <div class="act-desc">Active volunteer with the National Service Scheme at BBDU. Committed to community service, social awareness, and contributing to national development initiatives.</div>
+        <span class="act-tag teal">National Service Scheme</span>
+      </div>
+    </div>
+
+    <div class="act-card">
+      <div class="act-icon pink">🩸</div>
+      <div>
+        <div class="act-title">Blood Donation Camp</div>
+        <div class="act-desc">Participated in blood donation camps organised by NSS, promoting the spirit of selfless giving and raising awareness about the importance of blood donation in saving lives.</div>
+        <span class="act-tag pink">Community Health</span>
+      </div>
+    </div>
+
+    <div class="act-card">
+      <div class="act-icon violet">⛺</div>
+      <div>
+        <div class="act-title">NSS Camp</div>
+        <div class="act-desc">Attended residential NSS camps focused on rural development, social service, team-building, and disciplined living — experiences that built character and resilience.</div>
+        <span class="act-tag violet">Leadership & Service</span>
+      </div>
+    </div>
+
+    <div class="act-card">
+      <div class="act-icon amber">🗣️</div>
+      <div>
+        <div class="act-title">Group Discussion</div>
+        <div class="act-desc">Actively participated in academic and inter-college group discussions, honing critical thinking, articulation, listening skills, and the ability to present ideas confidently under pressure.</div>
+        <span class="act-tag amber">Communication Skills</span>
+      </div>
+    </div>
+
+    <div class="act-card">
+      <div class="act-icon teal">🌱</div>
+      <div>
+        <div class="act-title">Social Awareness Drives</div>
+        <div class="act-desc">Took part in NSS-led awareness campaigns on hygiene, literacy, and environmental sustainability — believing that technology students have a role in societal progress too.</div>
+        <span class="act-tag teal">Social Impact</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="sec-label">Contact</div>
+    <h2 class="sec-title">Let's <span>connect</span></h2>
+    <p class="contact-tagline">
+      Whether you want to collaborate, discuss a project, or just say hello —
+      I'd love to hear from you! 😊
+    </p>
+    <div class="contact-cards">
+      <a href="mailto:anjali@email.com" class="contact-card">
+        <span class="contact-card-icon">✉️</span>
+        Email
+      </a>
+      <a href="#" class="contact-card">
+        <span class="contact-card-icon">💼</span>
+        LinkedIn
+      </a>
+      <a href="#" class="contact-card">
+        <span class="contact-card-icon">🐙</span>
+        GitHub
+      </a>
+      <a href="#" class="contact-card">
+        <span class="contact-card-icon">🐦</span>
+        Twitter
+      </a>
+    </div>
+    <div class="footer-line">
+      © 2025 <span>Anjali Pandey</span> · BCA (DS & AI) · BBDU, Lucknow · Made with ❤️
+    </div>
+  </div>
+</section>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Animate skill bars on scroll
+  const bars = document.querySelectorAll('.skill-bar');
+  bars.forEach(b => { b.style.width = '0%'; });
+
+  const skillObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll('.skill-bar').forEach(bar => {
+          const w = bar.getAttribute('data-w');
+          bar.style.width = w + '%';
+        });
+        skillObs.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+  const skillSection = document.getElementById('skills');
+  if (skillSection) skillObs.observe(skillSection);
+
+  // Scroll reveal
+  const reveal = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.act-card, .skill-pill, .edu-card').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = `opacity 0.5s ease ${i * 0.07}s, transform 0.5s ease ${i * 0.07}s`;
+    reveal.observe(el);
+  });
+</script>
+</body>
+</html>
